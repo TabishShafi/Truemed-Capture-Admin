@@ -12,7 +12,7 @@ so it is deployed and signed into separately.
   migrations from there (`npm run db:push` / `npm run db:push:prod`) before
   deploying this app. On start, `src/instrumentation.ts` checks the columns it
   needs, and `/api/health` answers 503 while any is missing.
-- **Separate login.** Its own session cookie (`sb-truemed-admin-auth`), so
+- **Separate login.** Its own session cookie (`sb-truemed-admin-auth-token`), so
   signing into one app never signs you into the other, even on localhost.
 - **Who can sign in:** `canUseAdmin()` in `src/lib/roles.ts` — today
   `super_admin` only. Anyone else gets the same "Incorrect email or password"

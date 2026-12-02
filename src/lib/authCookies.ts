@@ -20,7 +20,9 @@
  */
 export function cookieKey(all: Array<{ name: string; value: string }>): string {
   return all
-    .filter((c) => c.name.includes("auth-token"))
+    // Admin's own cookie only (lib/auth.ts SESSION_COOKIE_OPTIONS): on localhost the
+    // browser also sends the capture app's, which must not key this cache.
+    .filter((c) => c.name.startsWith("sb-truemed-admin-auth-token"))
     .map((c) => `${c.name}=${c.value}`)
     .join(";");
 }

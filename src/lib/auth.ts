@@ -169,7 +169,7 @@ function requireEnv(name: string): string {
 export const SESSION_COOKIE_OPTIONS = {
   // Not Supabase's default name, which the capture app uses: browsers ignore
   // the port, so on localhost the two apps would otherwise share one login.
-  name: "sb-truemed-admin-auth",
+  name: "sb-truemed-admin-auth-token",
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
   sameSite: "lax" as const,

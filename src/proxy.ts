@@ -173,7 +173,7 @@ export async function proxy(request: NextRequest) {
     {
       // Same attributes as lib/auth.ts's SESSION_COOKIE_OPTIONS — inlined
       // because auth.ts is server-only and the proxy cannot import it.
-      cookieOptions: { name: "sb-truemed-admin-auth", httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 12 * 60 * 60 },
+      cookieOptions: { name: "sb-truemed-admin-auth-token", httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 12 * 60 * 60 },
       cookies: {
         getAll: () => request.cookies.getAll(),
         setAll: (toSet) => {
