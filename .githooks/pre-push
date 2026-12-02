@@ -1,0 +1,13 @@
+#!/bin/sh
+# Blocks a push while the fast checks are red. Enabled by `npm install`
+# (package.json "prepare" sets core.hooksPath to this directory). Skip once:
+#   git push --no-verify
+#
+# Unit checks + types + lint only — seconds. NOT the full suite: git opens the
+# SSH connection to GitHub before this hook runs, and GitHub drops it after a
+# few idle minutes, so a 16-minute suite here fails every push with
+# "Connection to github.com closed by remote host". The full suite is
+# `npm test` before you push, and GitHub Actions on every push.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+echo "pre-push: unit checks, types, lint (git push --no-verify to skip)"
+npm run test:unit && npm run typecheck && npx eslint src

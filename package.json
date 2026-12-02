@@ -1,0 +1,40 @@
+{
+  "name": "truemed-capture-admin",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint src",
+    "typecheck": "next typegen && tsc --noEmit -p .",
+    "test": "npm run test:unit",
+    "test:unit": "node node_modules/tsx/dist/cli.mjs --conditions=react-server scripts/run-checks.ts",
+    "prepare": "git config core.hooksPath .githooks || true"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.4",
+    "@supabase/supabase-js": "^2.109.0",
+    "lucide-react": "^1.43.0",
+    "next": "^16.3.5",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "recharts": "^3.10.1",
+    "server-only": "^0.0.1",
+    "undici": "^7.29.0",
+    "ws": "^8.21.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/ws": "^8.18.1",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.11",
+    "tsx": "^4.23.15",
+    "typescript": "^5"
+  }
+}
