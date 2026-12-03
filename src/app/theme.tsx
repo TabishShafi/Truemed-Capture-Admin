@@ -69,24 +69,6 @@ export const T = {
  * Note this string is rendered only by CaptureApp, so nothing in it reaches those
  * two pages.
  */
-/**
- * The round "touch" cursor, in the brand blue: a translucent dot with a solid
- * ring and a thin white halo (so it still reads on the dark document viewer).
- * Three sizes — resting, over something clickable, pressed. 32px with the
- * hotspot at the centre, the largest size every browser accepts for a cursor.
- */
-function touchCursor(r: number, fill: number, fallback: string): string {
-  const svg =
-    `<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'>` +
-    `<circle cx='16' cy='16' r='${r + 1.6}' fill='none' stroke='white' stroke-opacity='0.9' stroke-width='1.6'/>` +
-    `<circle cx='16' cy='16' r='${r}' fill='rgba(2,132,199,${fill})' stroke='${T.blue}' stroke-width='2.2'/>` +
-    `</svg>`;
-  return `url("data:image/svg+xml,${encodeURIComponent(svg)}") 16 16, ${fallback}`;
-}
-const CURSOR_REST = touchCursor(8.5, 0.22, "auto");
-const CURSOR_HOVER = touchCursor(11, 0.3, "pointer");
-const CURSOR_PRESS = touchCursor(7, 0.5, "pointer");
-
 export const FONT_CSS = `
 * { box-sizing: border-box; }
 .tm-root { font-family: var(--font-sans), 'Plus Jakarta Sans', -apple-system, 'Segoe UI', sans-serif; color: ${T.navy}; }
@@ -283,19 +265,6 @@ button { font-family: inherit; }
 @supports not selector(::-webkit-scrollbar) {
   * { scrollbar-width: thin; scrollbar-color: rgba(100, 116, 139, .4) transparent; }
   .tm-doc-scroll { scrollbar-color: rgba(203, 213, 225, .5) transparent; }
-}
-
-/* ---- Cursor: the round touch cursor (touchCursor above) -------------------
-   Mouse and trackpad only; touch screens have no cursor. Text fields keep the
-   I-beam and the document viewer keeps its grab hand — those cursors say what
-   the pointer will do there. !important beats the inline "cursor: pointer"
-   many controls carry. */
-@media (pointer: fine) {
-  html, body { cursor: ${CURSOR_REST}; }
-  a, button, summary, select, label[for], [role="button"], [role="tab"], [role="option"], [role="switch"], [style*="cursor: pointer"], .tm-btn { cursor: ${CURSOR_HOVER} !important; }
-  a:active, button:active, summary:active, [role="button"]:active, [role="option"]:active, [style*="cursor: pointer"]:active, .tm-btn:active { cursor: ${CURSOR_PRESS} !important; }
-  button:disabled, .tm-btn[disabled], [aria-disabled="true"], [style*="cursor: not-allowed"] { cursor: not-allowed !important; }
-  input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="file"]), textarea, [contenteditable="true"] { cursor: text !important; }
 }
 
 /* ---- Screen changes (lib: app/viewTransition.ts) --------------------------
